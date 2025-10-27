@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosecha Virtual 🌾 | Conecta con Productores Locales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .mision-vision {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  gap: 20px;
+}
+
+.mision-vision .card {
+  background-color: #f6f9f4;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 25px;
+  width: 45%;
+  transition: transform 0.3s ease;
+}
+
+.mision-vision .card:hover {
+  transform: scale(1.03);
+}
+
+.mision-vision h3 {
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+.mision-vision p {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.carrusel {
+  position: relative;
+  width: 80%;
+  max-width: 800px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.slider {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.slide {
+  min-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide img {
+  width: auto;
+  height: 380px; /* 🔹 Tamaño más pequeño y proporcional */
+  object-fit: contain; /* Mantiene la proporción sin recortar */
+  border-radius: 15px;
+}
+
+/* Opcional: animación automática */
+@keyframes slideAnimation {
+  0% { transform: translateX(0); }
+  33% { transform: translateX(-100%); }
+  66% { transform: translateX(-200%); }
+  100% { transform: translateX(0); }
+}
+
+.slider {
+  animation: slideAnimation 15s infinite;
+}
+/* Productores */
+.producers {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.producer-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 280px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.producer-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.producer-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+}
+
+.producer-card h3 {
+  margin: 10px 0 5px;
+}
+
+.producer-card p {
+  padding: 0 10px 15px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Modal */
+/* ==== Modales de Productores ==== */
+.modal {
+  display: none; /* Oculto por defecto */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  backdrop-filter: blur(3px);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 8% auto;
+  padding: 20px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  position: relative;
+  animation: fadeIn 0.4s ease;
+}
+
+.modal-content h3 {
+  color: #2E7D32;
+  margin: 10px 0;
+}
+
+.modal-content p {
+  color: #555;
+  font-size: 0.95rem;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.modal-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: top; /* 🔹 Esto hace que se vea la cara de Don Julio */
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* Botón de cerrar (X) */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+  color: #333;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close:hover {
+  color: #e74c3c;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+    body {
+       font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-image: url("C:/Users/USER/cosecha virtual/imagenes/cosecha.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: #333;
+    }
+   .logo img {
+    height: 100px;
+    width: auto;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+   }
+
+    header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(253, 241, 66, 0.88); /* verde con transparencia */
+    color: white;
+    padding: 10px 40px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #2E7D32;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background-image: url('imagenes/cosecha.jpg');
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      color: white;
+      padding: 150px 20px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .hero div {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background-color: #F7C948;
+      color: #333;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #FFD95A;
+    }
+
+    .section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section h2 {
+      color: #2E7D32;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .producers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .producer-card {
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .producer-card:hover {
+      transform: scale(1.03);
+    }
+
+    .producer-card img {
+    width: 100%;
+    height: 300px; /* puedes ajustar el alto según tu diseño */
+    object-fit: cover; /* mantiene proporciones y llena el espacio */
+    object-position: center top; /* centra la imagen y prioriza la parte superior (muestra la cabeza) */
+    border-radius: 10px 10px 0 0;
+    transition: transform 0.3s ease;
+}
+
+  .producer-card img:hover {
+    transform: scale(1.05);
+}
+
+    .producer-card div {
+      padding: 15px;
+    }
+
+    .producer-card h3 {
+      color: #4CAF50;
+      margin-bottom: 5px;
+    }
+
+    .producer-card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .trace {
+      background-color: #E8F5E9;
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .trace img {
+      width: 100px;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<script>
+function openModal(id) {
+  document.getElementById(id).style.display = 'block';
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+window.onclick = function(event) {
+  const modals = document.querySelectorAll('.modal');
+  modals.forEach(modal => {
+    if (event.target == modal) {
+      modal.style.display = 'none';
+    }
+  });
+}
+</script>
+<body>
+
+  <header>
+    <div class="logo">
+       <img src="imagenes/logocosecha.png" alt="Logo Cosecha Virtual">
+    </div>
+    <nav>
+      <a href="#productores">Productores</a>
+      <a href="#trazabilidad">Trazabilidad</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h2>Apoya a los Productores Locales </h2>
+      <p>Compra directo del campo y recibe productos frescos, sostenibles y con historia.</p>
+      <button class="btn">Explorar Catálogo</button>
+    </div>
+  </section>
+
+   <!-- <section class="section" id="productores">
+    <h2>Productores Destacados</h2>
+    <div class="producers">
+      <div class="producer-card">
+        <img src="https://thumbs.dreamstime.com/b/el-cultivar-un-huerto-16458363.jpg" alt="Don Julio agricultor">
+        <div>
+          <h3>Don Julio - Lima</h3>
+          <p>Productor de tomates y pimientos cultivados sin pesticidas, con entrega directa desde su chacra.</p>
+        </div>
+      </div>
+
+      <div class="producer-card">
+        <img src="https://www.shutterstock.com/image-photo/old-native-american-woman-wearing-600nw-1093192298.jpg" alt="María Campos">
+        <div>
+          <h3>María Campos - Ayacucho</h3>
+          <p>Especialista en papas nativas y productos andinos certificados como ecológicos.</p>
+        </div>
+      </div>
+
+      <div class="producer-card">
+        <img src="https://img.freepik.com/fotos-premium/retrato-feliz-pareja-agricultores-cestas-frutas-verduras_107420-62981.jpg" alt="Huerto El Sol">
+        <div>
+          <h3>Huerto El Sol - Cusco</h3>
+          <p>Emprendimiento familiar que ofrece frutas orgánicas de temporada con trazabilidad completa.</p>
+        </div>
+      </div>
+    </div>
+  </section>-->
+  <section class="section" id="productores">
+  <h2>Productores Destacados</h2>
+  <div class="producers">
+
+    <div class="producer-card" onclick="openModal('modalJulio')">
+      <img src="https://thumbs.dreamstime.com/b/el-cultivar-un-huerto-16458363.jpg" alt="Don Julio agricultor">
+      <div>
+        <h3>Don Julio - Lima</h3>
+        <p>Productor de tomates y pimientos cultivados sin pesticidas, con entrega directa desde su chacra.</p>
+      </div>
+    </div>
+
+    <div class="producer-card" onclick="openModal('modalMaria')">
+      <img src="https://www.shutterstock.com/image-photo/old-native-american-woman-wearing-600nw-1093192298.jpg" alt="María Campos">
+      <div>
+        <h3>María Campos - Ayacucho</h3>
+        <p>Especialista en papas nativas y productos andinos certificados como ecológicos.</p>
+      </div>
+    </div>
+
+    <div class="producer-card" onclick="openModal('modalSol')">
+      <img src="https://img.freepik.com/fotos-premium/retrato-feliz-pareja-agricultores-cestas-frutas-verduras_107420-62981.jpg" alt="Huerto El Sol">
+      <div>
+        <h3>Huerto El Sol - Cusco</h3>
+        <p>Emprendimiento familiar que ofrece frutas orgánicas de temporada con trazabilidad completa.</p>
+      </div>
+    </div>
+    
+    
+
+  </div>
+
+  <!-- Modales (ventanas emergentes) -->
+  <div id="modalJulio" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalJulio')">&times;</span>
+      <img src="https://thumbs.dreamstime.com/b/el-cultivar-un-huerto-16458363.jpg" alt="Don Julio" class="modal-img">
+      <h3>Don Julio - Lima</h3>
+      <p>Don Julio cultiva tomates y pimientos sin pesticidas desde hace más de 20 años. Utiliza sistemas de riego sostenibles y compost natural para mejorar la calidad del suelo.</p>
+    </div>
+  </div>
+
+  <div id="modalMaria" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalMaria')">&times;</span>
+      <img src="https://www.shutterstock.com/image-photo/old-native-american-woman-wearing-600nw-1093192298.jpg" alt="María Campos" class="modal-img">
+      <h3>María Campos - Ayacucho</h3>
+      <p>María Campos es una reconocida agricultora que conserva variedades nativas de papa. Sus cultivos contribuyen a la preservación de la biodiversidad andina.</p>
+    </div>
+  </div>
+
+  <div id="modalSol" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalSol')">&times;</span>
+      <img src="https://img.freepik.com/fotos-premium/retrato-feliz-pareja-agricultores-cestas-frutas-verduras_107420-62981.jpg" alt="Huerto El Sol" class="modal-img">
+      <h3>Huerto El Sol - Cusco</h3>
+      <p>El Huerto El Sol es una empresa familiar que produce frutas orgánicas con certificación ecológica. Implementan trazabilidad digital y prácticas regenerativas del suelo.</p>
+    </div>
+
+    <div id="modalSol" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalSol')">&times;</span>
+      <img src="https://img.freepik.com/fotos-premium/retrato-feliz-pareja-agricultores-cestas-frutas-verduras_107420-62981.jpg" alt="Huerto El Sol" class="modal-img">
+      <h3>Huerto El Sol - Cusco</h3>
+      <p>El Huerto El Sol es una empresa familiar que produce frutas orgánicas con certificación ecológica. Implementan trazabilidad digital y prácticas regenerativas del suelo.</p>
+    </div>
+  </div>
+
+</section>
+
+  <section class="section" id="trazabilidad">
+  <h2>Trazabilidad y Compromiso</h2>
+  <p>
+    En <strong>Cosecha Virtual</strong>, creemos en la transparencia y el origen de cada producto. 
+    Nuestra plataforma permite conocer la historia detrás de cada cosecha: 
+    quién la cultivó, cómo se produjo y de qué región proviene.
+  </p>
+
+  <div class="mision-vision">
+    <div class="card">
+      <h3>🌾 Misión</h3>
+      <p>
+        Promover una conexión directa entre productores agrícolas y consumidores mediante una plataforma digital 
+        transparente y accesible, que fomente el comercio justo, la trazabilidad de los productos 
+        y el desarrollo sostenible de las comunidades rurales.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🌍 Visión</h3>
+      <p>
+        Ser la plataforma líder en Perú que revolucione la forma de consumir productos agrícolas, 
+        impulsando una agricultura responsable, sostenible y tecnológicamente integrada 
+        que mejore la calidad de vida de los productores y la confianza de los consumidores.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Carrusel de imágenes o videos promocionales -->
+<section class="carrusel">
+  <div class="slider">
+    <div class="slide active">
+      <img src="imagenes\cosecha_web.jpg" alt="Cosecha 1">
+    </div>
+    <div class="slide">
+      <img src="imagenes\plantacion.jpg" alt="Cosecha 2">
+    </div>
+    <div class="slide">
+      <img src="imagenes\persona.jpg" alt="Cosecha 3">
+    </div>
+  </div>
+</section>
+
+ <section class="section" id="contacto">
+  <h2>Contáctanos</h2>
+  <p style="text-align:center;">¿Eres productor o consumidor? Únete a nuestra red sostenible.</p>
+  <form style="max-width:500px; margin:20px auto;">
+    <input type="text" placeholder="Tu nombre" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #ccc;">
+    <input type="email" placeholder="Correo electrónico" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #ccc;">
+    <textarea placeholder="Escribe tu mensaje..." rows="5" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;"></textarea>
+    <div style="text-align:center; margin-top:10px;">
+      <button class="btn" type="submit">Enviar</button>
+    </div>
+  </form>
+</section>
+
+<!-- Redes sociales -->
+<section id="redes-sociales" style="text-align: center; background-color: #2e7d32; color: white; padding: 20px;">
+  <h2>Síguenos en nuestras redes</h2>
+  <div style="margin-top: 10px;">
+    
+    <a href="https://www.instagram.com/cose.chavirtual?utm_source=qr&igsh=bzRnNHVucXB4bzZ0" target="_blank" style="margin: 0 10px;">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram" width="40">
+    </a>
+    
+    
+  
+  </div>
+</section>
+
+<footer style="text-align:center; padding:15px; background-color:#1b5e20; color:white;">
+  © 2025 Cosecha Virtual – Conectando el campo con tu mesa.
+</footer>
+
+</body>
+</html>
